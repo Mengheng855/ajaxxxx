@@ -26,17 +26,26 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>001</td>
-                    <td>long</td>
-                    <td>Male</td>
-                    <td>PP</td>
-                    <td>long@gmail.com</td>
-                    <td>
-                        <button class="btn btn-outline-danger">Delete</button>
-                        <button class="btn btn-outline-warning">Edit</button>
-                    </td>
-                </tr>
+                <?php
+                include 'connection.php';
+                $select="SELECT * FROM tbl_student";
+                $result=mysqli_query($conn,$select);
+                while($row=mysqli_fetch_assoc($result)){
+                    echo '
+                        <tr>
+                            <td>'.$row['id'].'</td>
+                            <td>'.$row['name'].'</td>
+                            <td>'.$row['gender'].'</td>
+                            <td>'.$row['address'].'</td>
+                            <td>'.$row['email'].'</td>
+                            <td>
+                                <button class="btn btn-outline-danger">Delete</button>
+                                <button class="btn btn-outline-warning">Edit</button>
+                            </td>
+                        </tr>
+                    ';
+                }
+                ?>
             </tbody>
         </table>
     </div>
@@ -58,7 +67,7 @@
                         </div>
                         <div class="mb-3">
                             <label for="" class="form-label">Gender</label>
-                            <select name="" id="" name="gender" id="gender" class="form-select">
+                            <select name="gender" id="gender" class="form-select">
                                 <option value="" selected disabled>---Other---</option>
                                 <option value="male">Male</option>
                                 <option value="female">Female</option>
@@ -75,7 +84,7 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="button" name="btnSave" id="btnSave" class="btn btn-success">Save</button>
+                        <button type="button" name="btnSave" id="btnSave" data-bs-dismiss="modal" class="btn btn-success">Save</button>
                     </div>
                 </form>
             </div>
@@ -86,7 +95,7 @@
 <script>
     $(document).ready(function(){
         $('#btnSave').click(function(){
-            const name=$('#name').val();
+            const name=$('#name').val(); 
             const gender=$('#gender').val();
             const email=$('#email').val();
             const address=$('#address').val();
@@ -105,6 +114,19 @@
                 processData:false,
                 success:function(response){
                     // alert(response)
+                    $('tbody').append(`
+                        <tr>
+                            <td>${response}</td>
+                            <td>${name}</td>
+                            <td>${gender}</td>
+                            <td>${address}</td>
+                            <td>${email}</td>
+                            <td>
+                                <button class="btn btn-outline-danger">Delete</button>
+                                <button class="btn btn-outline-warning">Edit</button>
+                            </td>
+                        </tr>
+                    `)
                     $('#form')[0].reset()
                 }
             })
